@@ -45,12 +45,6 @@
   box-shadow: 0 8px 22px rgba(0, 245, 122, 0.28);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .genel-giris:hover,
-  .genel-giris:focus-visible {
-    transform: none;
-  }
-}
 
 /* Telefonda köşe kenara biraz daha yaklaşır; düğmeler 44px kalır. */
 @media (max-width: 640px) {
@@ -93,11 +87,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gecis__top {
-    animation-duration: 2.4s;
-  }
-}
 
 /*
  * Telefonda/tablette (≤960px) çubuk SAYFAYA bağlı, ekrana değil (12 Ekim 2026, kullanıcı: "mobilde

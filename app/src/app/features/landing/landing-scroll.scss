@@ -98,21 +98,6 @@
 /* ------------------------------------------------- RAKAMLAR SAYARAK GELİR */
 
 /* ------------------------------------------------------- HAREKETİ AZALTILMIŞ */
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.is-in {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .fill-text {
-    background: none;
-    -webkit-text-fill-color: $ink;
-    color: $ink;
-  }
-
-}
 
 /* ======================================================================
  * İKİNCİ TUR — yazma efekti, file dokusu, yandan gelen metin, dev kelime
@@ -270,32 +255,6 @@
 
 
 /* ------------------------------------------------------- HAREKETİ AZALTILMIŞ */
-@media (prefers-reduced-motion: reduce) {
-  .typed--live::after {
-    display: none;
-  }
-
-  .mesh {
-    display: none;
-  }
-
-  .reveal.from-left,
-  .reveal.from-right {
-    transform: none;
-  }
-
-  .bigword__slide,
-  .bigword__text {
-    animation: none;
-    transform: none;
-  }
-
-  .bigword__text {
-    background: none;
-    -webkit-text-fill-color: rgba(0, 245, 122, 0.22);
-    color: rgba(0, 245, 122, 0.22);
-  }
-}
 
 /* ====================================================================== */
 /* SOYUNMA ODASI FOTOĞRAFLARI                                              */
@@ -361,7 +320,6 @@
 
 /* PROBLEM — fotoğraf başlığın arkasında, kartlara inmeden siyaha eriyor. */
 .photo--hazirlik {
-  background-image: url('/foto-halisaha-gece.webp');
   /* Bant ince (yalnız başlık bloğu, ~226px). %68'de yalnızca ışık direkleri görünüyordu;
      oyuncular fotoğrafın ~%78'inde, kadraj onlara indirildi. Ortak karartma bu bantta
      sahneyi yutuyordu, biraz daha aydınlık. */
@@ -388,7 +346,6 @@
 }
 
 .photo--dolap {
-  background-image: url('/foto-saha-cizgisi.webp');
   --foto-y: 55%;
   background-position: center var(--foto-y);
   /* Yanlardan erisin: bant tam genişlikte, kesik kenar istemiyoruz. */
@@ -406,7 +363,6 @@
  * en iyi rengini çöpe atardı: bu yüzden daha az gri, biraz daha aydınlık.
  */
 .photo--tunel {
-  background-image: url('/foto-takim-isiklar.webp');
   /* Kadraj IŞIK DİREKLERİNDE. %78 denendi: ışık başları kırpıldı, toplanmış takım butonun
      altına ve maskenin eridiği bölgeye düştü, bant koyu bir ufuk çizgisine döndü. Bu bölümde
      fotoğraf atmosfer taşıyor; mesajı metin ve buton veriyor. */
@@ -457,41 +413,10 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .photo {
-    animation: none;
-  }
-}
 
 /* ---------------------------------------------- YIĞIN KARTLAR */
 /* Konum StackProgressDirective'in yazdığı --p'den türetilir (landing.component.scss).
    Hareketi azaltılmışta yığın kurulmaz: kartlar sıradan liste olarak alt alta durur. */
-@media (prefers-reduced-motion: reduce) {
-  .pains-track {
-    height: auto;
-  }
-
-  .pains {
-    position: static;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 0;
-  }
-
-  .pain {
-    transform: none;
-    filter: none;
-    min-height: 0;
-  }
-
-  .pain__no,
-  .pain__soz,
-  .pain__sahne {
-    opacity: 1;
-  }
-}
 
 /* ------------------------------------------------- GİRİŞ EKRANININ ÇIKIŞI */
 /*
@@ -555,15 +480,6 @@
 
 
 /* Hareketi azaltılmışta giriş ekranı sayfayla birlikte DÜZ kayar; içerik yerinde durur. */
-@media (prefers-reduced-motion: reduce) {
-  .hero__title,
-  .hero__lead,
-  .hero__actions,
-  .hero__visual,
-  .hero__kurdele {
-    animation: none;
-  }
-}
 
 /* ------------------------------------------------------------- EKRAN GEÇİŞİ */
 /*
@@ -593,11 +509,6 @@
 }
 
 
-@media (prefers-reduced-motion: reduce) {
-  [data-ekran] {
-    animation: none;
-  }
-}
 
 
 
@@ -669,3 +580,14 @@
     transform: translateY(-140px);
   }
 }
+
+/*
+ * BÖLÜM FOTOĞRAFLARI YAKLAŞINCA İNER (20 Aralık 2026). Arka plan görseli öğe çizildiği anda
+ * indirilir; ekranın çok altındaki bölümlerin ~1 MB'lık fotoğrafı açılışta ilk boyamayla bant
+ * genişliği için yarışıyordu (Lighthouse mobil). `OffscreenPauseDirective` bölüm yarım ekran
+ * yaklaşınca ona `ekran-yakin` sınıfını verir (bir kez, geri alınmaz); fotoğraf o an bağlanır.
+ * Ayrıca ilk etkileşimde hepsi arka planda önceden çözülüyor (LandingComponent.gorselleriOnceCoz).
+ */
+.ekran-yakin .photo--hazirlik { background-image: url('/foto-halisaha-gece.webp'); }
+.ekran-yakin .photo--dolap { background-image: url('/foto-saha-cizgisi.webp'); }
+.ekran-yakin .photo--tunel { background-image: url('/foto-takim-isiklar.webp'); }

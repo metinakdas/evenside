@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnDestroy, OnInit, effect, inject, input } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * EKRANA GELİNCE YAZILAN BAŞLIK — metin her ekrana girişte harf harf yazılır, sonunda imleç
@@ -39,7 +40,7 @@ export class TypeOnDirective implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.kuruldu = true;
     this.host.textContent = this.appTypeOn();
-    const azHareket = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const azHareket = hareketAzaltildi();
     if (azHareket || typeof IntersectionObserver === 'undefined') return;
 
     this.zone.runOutsideAngular(() => {

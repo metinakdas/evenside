@@ -35,6 +35,7 @@ import { PointerGlowDirective } from '../../shared/directives/pointer-glow.direc
 import { TypeOnDirective } from '../../shared/directives/type-on.directive';
 import { HoverTypeDirective } from '../../shared/directives/hover-type.directive';
 import { OffscreenPauseDirective } from '../../shared/directives/offscreen-pause.directive';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /** Sıkça sorulan soru — açılır cevap. */
 interface Soru {
@@ -191,9 +192,17 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
         await img.decode().catch(() => undefined);
       }
     };
+    // İLK ETKİLEŞİMDE başlar (20 Aralık 2026): açılışta ~2 MB görseli indirmek ilk boyamayla
+    // bant genişliği için yarışıyordu (Lighthouse mobil: LCP 17 sn). Masaüstünde kullanıcı imleci
+    // oynattığı anda, telefonda ilk dokunuşta başlar — ilk bölüm geçişinden önce biter.
+    const olaylar = ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart', 'scroll'] as const;
+    const basla = (): void => {
+      for (const o of olaylar) window.removeEventListener(o, basla);
+      if ('requestIdleCallback' in window) window.requestIdleCallback(() => void calistir(), { timeout: 800 });
+      else setTimeout(() => void calistir(), 200);
+    };
     this.zone.runOutsideAngular(() => {
-      if ('requestIdleCallback' in window) window.requestIdleCallback(() => void calistir(), { timeout: 2500 });
-      else setTimeout(() => void calistir(), 1200);
+      for (const o of olaylar) window.addEventListener(o, basla, { passive: true, once: true });
     });
   }
 
@@ -337,7 +346,7 @@ export class LandingComponent implements AfterViewInit, OnDestroy {
     const menuAcikti = this.menuAcik();
     this.menuAcik.set(false);
 
-    const azalt = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const azalt = hareketAzaltildi();
     /*
      * Geniş ekranda ekran durağına git (kullanıcı, 11 Ekim 2026: "sol menüden sayfalara gidince
      * ortalamıyor, yarım kalıyor"): `scrollIntoView` bölüm başı + 28px paya gidiyordu; dibe hizalı

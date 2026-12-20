@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnDestroy, OnInit, inject } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * KAYDIRIRKEN BELİREN FİLE.
@@ -43,7 +44,7 @@ export class ScrollPulseDirective implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (typeof window === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (hareketAzaltildi()) return;
 
     this.zone.runOutsideAngular(() => {
       const kaydi = (): void => {

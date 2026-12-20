@@ -793,49 +793,6 @@
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .finale__team,
-  .finale__vs,
-  .finale__vs-ember,
-  .start::before,
-  .team-stamp__badge,
-  .team-stamp__ring,
-  .burst__piece,
-  .cta--next app-button::before,
-  .cta--next app-button::after,
-  .scene--shake,
-  .beams,
-  .prism,
-  .wall-brick,
-  .shield-body,
-  .shield-ring,
-  .compass-ring,
-  .compass-needle,
-  .compass-dot,
-  .goal-net,
-  .goal-ball,
-  .position-text,
-  .team-stamp__name,
-  .scene__card {
-    animation: none;
-  }
-
-  // Yukarıdaki animasyonların bir kısmı 0 opaklıktan başlıyor — animasyon
-  // iptal olunca elle tam görünür yapılmaları gerekiyor.
-  .wall-brick,
-  .shield-ring,
-  .compass-ring,
-  .compass-needle,
-  .compass-dot,
-  .goal-net,
-  .position-text {
-    opacity: 1;
-  }
-
-  .goal-ball {
-    transform: translate(36px, -38px) scale(0.82);
-  }
-}
 
 /*
  * Logo menüdekiyle aynı tipografide: Saira Condensed italik + 0.02em aralıkla "SAHA 42"

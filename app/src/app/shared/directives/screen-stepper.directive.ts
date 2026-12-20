@@ -1,11 +1,12 @@
 import { Directive, NgZone, OnDestroy, OnInit, inject } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * SAYFAYI EKRANLARA BÖLEN GEÇİŞ — "tab geçişi gibi".
  *
  * Kullanıcı isteği: tanıtım sayfasında kaydırma adım adım değil, sekme değiştirir gibi TEK
  * SEFERDE bir sonraki ekrana geçsin; bu her bölümde aynı olsun. Tek bir aşağı/yukarı hareketi
- * (tekerlek, PageDown/PageUp, ↓/↑, boşluk) sayfayı tarayıcının yumuşak kaydırmasıyla bir sonraki /
+ * (tekerlek, PageDown/PageUp, ↓/↑, boşluk) sayfayı kontrollü bir animasyonla bir sonraki /
  * önceki DURAĞA taşır. Ekrandan çıkan bölümün kalkıp sönmesi CSS'te
  * (`landing-scroll.scss` → "EKRAN GEÇİŞİ"), bu direktif yalnızca kaydırma konumunu sürer.
  *
@@ -23,7 +24,7 @@ import { Directive, NgZone, OnDestroy, OnInit, inject } from '@angular/core';
  * Sınırlar (bilinçli):
  * - Yalnızca imleçli, geniş ekranda (≥861px, `hover: hover`). Dokunmatikte doğal kaydırmayı
  *   ele geçirmek kaydırmanın kendisini bozar (tarayıcı hareketi zaten başlatmış oluyor).
- * - `prefers-reduced-motion` altında hiç bağlanmaz.
+ * - İşletim sisteminin "animasyonları azalt" ayarına bakılmaz (bkz. core/utils/motion.ts).
  * - Yazı alanlarındaki ve düğmelerdeki tuşlara, Ctrl+tekerleğe (yakınlaştırma) dokunulmaz.
  * - Dokunmatik yüzeyin ATALETİ geçiş bitince de olay göndermeye devam eder: olaylar arası
  *   sessizlik `ATALET_MS`'i geçmeden yeni geçiş başlamaz (yoksa tek hareket iki ekran atlardı).
@@ -32,8 +33,16 @@ import { Directive, NgZone, OnDestroy, OnInit, inject } from '@angular/core';
 export class ScreenStepperDirective implements OnInit, OnDestroy {
   private readonly zone = inject(NgZone);
 
-  private static readonly SURE_MS = 850;
+  /** Geçiş süresi: kısa mesafede alt sınır, uzun mesafede üst sınır (mesafeyle orantılı). */
+  private static readonly SURE_MIN_MS = 950;
+  private static readonly SURE_MAX_MS = 1250;
   private static readonly ATALET_MS = 220;
+  /**
+   * Bir geçişi başlatmak için gereken toplam tekerlek hareketi (px). Fare tekerleğinin tek
+   * çentiği ~100px gönderir ve hemen geçer; dokunmatik yüzey ise 2-10px'lik küçük olaylar
+   * yollar — eskiden ilk 2px'lik dokunuş bile koca bir ekran atlatıyordu ("çok hızlı kaydırıyor").
+   */
+  private static readonly ESIK_PX = 40;
   /** Uzun bölümlerde iki durak arası: bir ekran eksi bu kadar örtüşme (bağlam kopmasın). */
   private static readonly ORTUSME_PX = 120;
   /**
@@ -45,6 +54,9 @@ export class ScreenStepperDirective implements OnInit, OnDestroy {
   private gecisteMi = false;
   private yedek: ReturnType<typeof setTimeout> | undefined;
   private sonTekerlek = 0;
+  private biriken = 0;
+  private sonBirikme = 0;
+  private kare = 0;
 
   private readonly onWheel = (e: WheelEvent): void => {
     if (e.ctrlKey) return;
@@ -56,10 +68,27 @@ export class ScreenStepperDirective implements OnInit, OnDestroy {
       e.preventDefault();
       return;
     }
-    if (Math.abs(e.deltaY) < 2) return;
-    const hedef = this.hedef(e.deltaY);
-    if (hedef === null) return;
+    // Yeni bir hareketin başı ya da süren hareketin devamı: eşik dolana kadar birik.
+    // Satır/sayfa kipindeki tekerlekler (Firefox, deltaMode 1/2) piksele çevrilir.
+    const piksel = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
+    if (Math.abs(piksel) < 0.5) return; // yalnızca yatay hareket: dokunma
+    // Yön değiştiyse ya da önceki küçük dokunuştan bu yana uzun süre geçtiyse baştan say.
+    if (Math.sign(piksel) !== Math.sign(this.biriken) || simdi - this.sonBirikme > 400) this.biriken = 0;
+    this.sonBirikme = simdi;
+    this.biriken += piksel;
+    const hedef = this.hedef(piksel);
+    if (hedef === null) {
+      this.biriken = 0;
+      return;
+    }
+    // Durak varken sayfa bu yönde kendiliğinden kaymasın; eşik dolunca tek seferde geçilir.
     e.preventDefault();
+    if (Math.abs(this.biriken) < ScreenStepperDirective.ESIK_PX) {
+      // Atalet kontrolü "akista" olayları yutar; birikme sırasında bu sayılmamalı.
+      this.sonTekerlek = 0;
+      return;
+    }
+    this.biriken = 0;
     this.git(hedef);
   };
 
@@ -82,7 +111,7 @@ export class ScreenStepperDirective implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (typeof window === 'undefined') return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (hareketAzaltildi()) return;
     if (!window.matchMedia?.('(min-width: 861px) and (hover: hover)').matches) return;
     this.zone.runOutsideAngular(() => {
       window.addEventListener('wheel', this.onWheel, { passive: false });
@@ -95,6 +124,7 @@ export class ScreenStepperDirective implements OnInit, OnDestroy {
     window.removeEventListener('wheel', this.onWheel);
     window.removeEventListener('keydown', this.onKey);
     clearTimeout(this.yedek);
+    cancelAnimationFrame(this.kare);
   }
 
   /**
@@ -115,7 +145,7 @@ export class ScreenStepperDirective implements OnInit, OnDestroy {
     if (typeof window === 'undefined') return false;
     return (
       window.matchMedia('(min-width: 861px) and (hover: hover)').matches &&
-      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      !hareketAzaltildi()
     );
   }
 
@@ -192,26 +222,54 @@ export class ScreenStepperDirective implements OnInit, OnDestroy {
   }
 
   /*
-   * GEÇİŞ TARAYICININ KENDİ YUMUŞAK KAYDIRMASIYLA (12 Ekim 2026). Eskiden kaydırmayı JS sürüyordu:
-   * her karede `scrollTo` ile 850 ms'lik ease-in-out. Bu döngü ANA iş parçacığında çalıştığı için
-   * o karede başka iş olunca (bölüm animasyonları devreye giriyor, fotoğraf çözülüyor) kare
-   * kaçıyor ve geçiş takılıyordu (kullanıcı: "canlıda hâlâ animasyon geçişleri kasıyor").
-   * `behavior: 'smooth'` kaydırmayı compositor iş parçacığında yürütür: ana iş parçacığı meşgulken
-   * de akıcı kalır. Bitiş `scrollend` ile; desteklemeyen tarayıcıda zamanlayıcı yedeği.
+   * GEÇİŞ KENDİ ANİMASYONUMUZLA (20 Aralık 2026). Bir dönem tarayıcının `behavior: 'smooth'`
+   * kaydırmasına bırakılmıştı (12 Ekim). İki sorunu çıktı:
+   * - İşletim sisteminde animasyonlar kapalıyken (Windows → Görsel efektler) Chrome ve Firefox
+   *   yumuşak kaydırmayı KAPATIYOR: geçiş bir anda zıplıyordu.
+   * - Açıkken bile tarayıcının süresi kısa (uzun mesafede ~0,5 sn): kullanıcı "çok hızlı
+   *   kaydırıyor" dedi.
+   * Artık süre mesafeyle orantılı (950-1250 ms) ve ease-in-out; her tarayıcıda aynı.
+   * `behavior: 'instant'` açıkça yazılır: sayfada `scroll-behavior: smooth` olsaydı her kare
+   * ayrı bir yumuşak kaydırma başlatırdı.
    */
   private git(hedefY: number): void {
-    if (Math.abs(hedefY - window.scrollY) < 2) return;
+    const baslangic = window.scrollY;
+    const fark = hedefY - baslangic;
+    if (Math.abs(fark) < 2) return;
+    cancelAnimationFrame(this.kare);
+    clearTimeout(this.yedek);
     this.gecisteMi = true;
+    const vh = window.innerHeight || 800;
+    const oran = Math.min(1, Math.abs(fark) / (vh * 1.5));
+    const sure =
+      ScreenStepperDirective.SURE_MIN_MS + (ScreenStepperDirective.SURE_MAX_MS - ScreenStepperDirective.SURE_MIN_MS) * oran;
+    const t0 = performance.now();
     const bitir = (): void => {
-      if (!this.gecisteMi) return;
-      this.gecisteMi = false;
-      window.removeEventListener('scrollend', bitir);
+      cancelAnimationFrame(this.kare);
       clearTimeout(this.yedek);
+      this.gecisteMi = false;
+      // Geçiş biter bitmez gelen atalet olayları yeni geçiş başlatmasın.
+      this.sonTekerlek = performance.now();
+      this.biriken = 0;
     };
-    window.addEventListener('scrollend', bitir, { once: true });
-    this.yedek = setTimeout(bitir, ScreenStepperDirective.SURE_MS + 600);
-    window.scrollTo({ top: hedefY, behavior: 'smooth' });
+    const adim = (simdi: number): void => {
+      const t = Math.min(1, (simdi - t0) / sure);
+      window.scrollTo({ top: baslangic + fark * yumusat(t), behavior: 'instant' });
+      if (t < 1) this.kare = requestAnimationFrame(adim);
+      else bitir();
+    };
+    this.kare = requestAnimationFrame(adim);
+    // Sekme arka plana düşerse rAF durur; geçiş kilidi sonsuza kalmasın.
+    this.yedek = setTimeout(() => {
+      window.scrollTo({ top: hedefY, behavior: 'instant' });
+      bitir();
+    }, sure + 800);
   }
+}
+
+/** easeInOutCubic: yavaş kalkış, akıcı orta, yumuşak iniş. */
+function yumusat(t: number): number {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
 /** Öğenin belgedeki üst kenarı, transform'lar YOK SAYILARAK (offsetTop zinciri). */

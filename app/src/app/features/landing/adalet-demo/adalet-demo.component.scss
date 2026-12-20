@@ -303,11 +303,10 @@ $bitis: 2.15s; // son çip yerine oturduktan sonra: terazi + ortalamalar
 }
 
 /* Dağıtım bitmeden kol iki yana sallanır: "hesap yapılıyor" hissi. */
-@media (prefers-reduced-motion: no-preference) {
   :host(:not(.calis)) .olcu__kol {
     animation: kol-tart 1.4s ease-in-out infinite alternate;
   }
-}
+
 
 @keyframes kol-tart {
   from { transform: rotate(-12deg); }
@@ -345,11 +344,10 @@ $bitis: 2.15s; // son çip yerine oturduktan sonra: terazi + ortalamalar
 }
 
 /* Kura kartıyla AYNI ikinci faz: iki kartın parıltısı aynı anda geçmesin. */
-@media (prefers-reduced-motion: no-preference) {
   .adimlar::after {
     animation-delay: 3.5s;
   }
-}
+
 
 .adimlar:hover {
   transform: translateY(-3px);
@@ -582,18 +580,6 @@ $bitis: 2.15s; // son çip yerine oturduktan sonra: terazi + ortalamalar
 }
 
 /* Hareketi azaltılmış: son hâl, geçiş yok. */
-@media (prefers-reduced-motion: reduce) {
-  .cip,
-  .olcu__kol,
-  .olcu__deger,
-  .saha__takim,
-  .saha__cizgi,
-  .demo,
-  .adimlar,
-  .motto span {
-    transition: none;
-  }
-}
 
 /* ------------------------------------------------------------ EKRANA GELİŞ: KAPI (11 Ekim 2026) */
 /*
@@ -602,7 +588,7 @@ $bitis: 2.15s; // son çip yerine oturduktan sonra: terazi + ortalamalar
  * bağlı; hover'daki `transform` bozulmasın diye `translate`/`rotate` AYRI özellikler.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     :host {
       perspective: 1400px;
     }
@@ -669,7 +655,7 @@ $bitis: 2.15s; // son çip yerine oturduktan sonra: terazi + ortalamalar
  * Kartların giriş "kapı" animasyonu çocuklarda, bu host'ta — çakışmaz.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     :host {
       transform-origin: 0% 100%;
       animation: genie-kapan linear both;

@@ -7,6 +7,7 @@ import {
   afterNextRender,
   inject,
 } from '@angular/core';
+import { hareketAzaltildi } from '../../../core/utils/motion';
 
 /** Sahada durabileceği alan (yüzde) — kenar çizgilerine yapışmasın. */
 const SINIR = { minX: 10, maxX: 90, minY: 16, maxY: 84 };
@@ -85,7 +86,7 @@ export class PitchJugglerComponent {
        * `prefers-reduced-motion`: kaçış da sektirme de kapalı. Karakter YOK OLMUYOR —
        * hareketi azaltmak, içeriği silmek demek değil.
        */
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (hareketAzaltildi()) return;
 
       this.zone.runOutsideAngular(() => {
         const dinle = (event: PointerEvent) => this.imlecGeldi(event);

@@ -1,4 +1,18 @@
+# Eski Türkçe adresler kalıcı olarak İngilizce adreslere (301): arama motorları ve paylaşılmış
+# bağlantılar sunucu düzeyinde yönlensin (Angular'daki redirectTo yalnızca JS çalışınca işler).
+/tanitim             /welcome          301
+/giris               /login            301
+/kartim              /my-card          301
+/takim-kur           /create-team      301
+/kadro               /squad            301
+/kura                /draw             301
+/saha                /pitch            301
+/gizlilik            /privacy          301
+/kvkk                /data-protection  301
+/cerez-politikasi    /cookies          301
+/kullanim-kosullari  /terms            301
+
 # Tek sayfalık uygulama (Netlify / Cloudflare Pages): bilinmeyen her yol index.html'e düşer,
-# yönlendirmeyi Angular yapar. Yoksa /kadro gibi bir adres doğrudan açılınca ya da sayfa
+# yönlendirmeyi Angular yapar. Yoksa /squad gibi bir adres doğrudan açılınca ya da sayfa
 # yenilenince barındırma 404 verir. Var olan dosyalar (görseller, js) bu kuraldan önce sunulur.
 /*    /index.html    200

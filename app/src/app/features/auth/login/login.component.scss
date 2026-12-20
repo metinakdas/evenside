@@ -84,12 +84,6 @@ $display: var(--font-display);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .auth-badge__sol,
-  .auth-badge__sag {
-    animation: none;
-  }
-}
 
 .auth-content__wordmark {
   margin: 0;
@@ -665,23 +659,6 @@ $display: var(--font-display);
 }
 
 /* ------------------------------------------------------------- HAREKETİ AZALT */
-@media (prefers-reduced-motion: reduce) {
-  .karar,
-  .karar--hata,
-  .karar__kart,
-  .auth-field--hata .auth-field__control,
-  .auth-field__error {
-    animation: none;
-  }
-
-  .sekme__gosterge {
-    transition: none;
-  }
-
-  .auth-submit__donen {
-    animation-duration: 2.4s;
-  }
-}
 
 /* ------------------------------------------------------------- TELEFON (≤640px) */
 @media (max-width: 640px) {

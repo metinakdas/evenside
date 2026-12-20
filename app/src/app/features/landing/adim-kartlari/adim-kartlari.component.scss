@@ -48,7 +48,6 @@ $beyaz: #fbfcfa; // gövdenin rengi — fotoğrafın erime gradyanı buna varır
 }
 
 /* Üç kartın parıltısı sırayla geçer, aynı anda değil. */
-@media (prefers-reduced-motion: no-preference) {
   .step:nth-child(2)::after {
     animation-delay: 2.3s;
   }
@@ -56,7 +55,7 @@ $beyaz: #fbfcfa; // gövdenin rengi — fotoğrafın erime gradyanı buna varır
   .step:nth-child(3)::after {
     animation-delay: 4.6s;
   }
-}
+
 
 .step:hover {
   transform: translateY(-6px);
@@ -252,7 +251,6 @@ $beyaz: #fbfcfa; // gövdenin rengi — fotoğrafın erime gradyanı buna varır
   text-shadow: 0 0 10px rgba(0, 245, 122, 0.45);
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .step__saat-ibre {
     animation: sure-ibre 6s linear infinite;
   }
@@ -267,7 +265,7 @@ $beyaz: #fbfcfa; // gövdenin rengi — fotoğrafın erime gradyanı buna varır
       0 10px 22px rgba(5, 19, 10, 0.3),
       0 0 0 3px rgba(0, 245, 122, 0.18);
   }
-}
+
 
 @keyframes sure-ibre {
   to {
@@ -288,15 +286,6 @@ $beyaz: #fbfcfa; // gövdenin rengi — fotoğrafın erime gradyanı buna varır
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .step,
-  .step__foto,
-  .step__no,
-  .step__bilgi,
-  .step__motto span {
-    transition: none;
-  }
-}
 
 /* ------------------------------------------------------------ EKRANA GELİŞ: DAĞITIM (11 Ekim 2026) */
 /*
@@ -305,7 +294,7 @@ $beyaz: #fbfcfa; // gövdenin rengi — fotoğrafın erime gradyanı buna varır
  * Hover'daki `transform` bozulmasın diye `translate`/`rotate` AYRI özellikler.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .steps {
       perspective: 1200px;
     }
@@ -350,7 +339,7 @@ $beyaz: #fbfcfa; // gövdenin rengi — fotoğrafın erime gradyanı buna varır
  * durakta hover'daki kalkma ve giriş animasyonu bozulmaz.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .step:nth-child(2) {
       z-index: 2;
     }
@@ -399,4 +388,9 @@ $beyaz: #fbfcfa; // gövdenin rengi — fotoğrafın erime gradyanı buna varır
     opacity: 0;
     transform: translate(18vw, -46vh) rotate(-14deg) scale(0.32);
   }
+}
+
+/* Fotoğraf bölüm yaklaşınca bağlanır (bkz. landing-scroll.scss → "BÖLÜM FOTOĞRAFLARI YAKLAŞINCA İNER"). */
+:host-context(.ekran-yakin) .step__foto {
+  background-image: var(--foto);
 }

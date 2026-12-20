@@ -8,6 +8,7 @@ import {
   inject,
   viewChildren,
 } from '@angular/core';
+import { hareketAzaltildi } from '../../../core/utils/motion';
 
 /**
  * İMLEÇ İZİ — giriş ekranında imleç gezindikçe futbol nesneleri belirip kayboluyor.
@@ -199,17 +200,28 @@ export class HeroTrailComponent implements AfterViewInit, OnDestroy {
     if (this.canlilar.length > 0 && !this.ilkEkranda()) this.hepsiniKapat();
   };
 
+  private readonly gorselleriYukle = (): void => {
+    for (const img of Array.from((this.host.nativeElement as HTMLElement).querySelectorAll<HTMLImageElement>('img[data-src]'))) {
+      img.src = img.dataset['src'] ?? '';
+      img.removeAttribute('data-src');
+    }
+  };
+
   ngAfterViewInit(): void {
-    const azalt = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const azalt = hareketAzaltildi();
     const imlecVar = window.matchMedia?.('(hover: hover)').matches ?? false;
     if (azalt || !imlecVar) return;
     this.zone.runOutsideAngular(() => {
+      // Görseller ilk imleç hareketinde iner (20 Aralık 2026): sayfa açılışında ~720 kB'lık
+      // PNG'yi indirmek ilk boyamayı geciktiriyordu; dokunmatikte hiç inmez.
+      window.addEventListener('pointermove', this.gorselleriYukle, { passive: true, once: true });
       window.addEventListener('pointermove', this.hareket, { passive: true });
       window.addEventListener('scroll', this.kaydirma, { passive: true });
     });
   }
 
   ngOnDestroy(): void {
+    window.removeEventListener('pointermove', this.gorselleriYukle);
     window.removeEventListener('pointermove', this.hareket);
     window.removeEventListener('scroll', this.kaydirma);
     for (const k of this.canlilar) window.clearTimeout(k.zaman);

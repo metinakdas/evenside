@@ -29,7 +29,11 @@ export class OffscreenPauseDirective implements OnInit, OnDestroy {
     this.zone.runOutsideAngular(() => {
       this.gozlemci = new IntersectionObserver(
         (kayitlar) => {
-          for (const k of kayitlar) this.ayarla(k.target as HTMLElement, k.isIntersecting);
+          for (const k of kayitlar) {
+            // Bölüm ilk kez yaklaştı: arka plan fotoğrafları bu sınıfla bağlanır (bir kez, kalıcı).
+            if (k.isIntersecting) k.target.classList.add('ekran-yakin');
+            this.ayarla(k.target as HTMLElement, k.isIntersecting);
+          }
         },
         { rootMargin: '50% 0px 50% 0px' },
       );

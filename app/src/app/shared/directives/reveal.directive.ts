@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnInit, inject, input } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * GÖRÜNÜNCE BELİR.
@@ -34,7 +35,7 @@ export class RevealDirective implements OnInit {
     this.host.classList.add('reveal');
 
     const azHareket =
-      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      hareketAzaltildi();
     if (azHareket || typeof IntersectionObserver === 'undefined') {
       this.host.classList.add('is-in');
       return;

@@ -43,11 +43,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .star-ball__surface {
-    animation: none;
-  }
-}
 
 /* Hover hızlandırması: içteki grup varsayılanda duraklatılmış, imleç gelince çalışır. */
 .star-ball__boost {
@@ -61,8 +56,3 @@
   animation-play-state: running;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .star-ball__boost {
-    animation: none;
-  }
-}

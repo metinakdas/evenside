@@ -158,9 +158,6 @@ import { FocusTrapDirective } from '../../directives/focus-trap.directive';
     @keyframes confirm-pop {
       from { opacity: 0; transform: translateY(8px) scale(0.98); }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .confirm-overlay, .confirm { animation: none; }
-    }
     @media (max-width: 480px) {
       .confirm__actions { flex-direction: column-reverse; }
       .confirm__btn { width: 100%; }

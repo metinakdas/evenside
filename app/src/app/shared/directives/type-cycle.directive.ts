@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnDestroy, OnInit, effect, inject, input } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * YAZMA EFEKTİ — kelime kendini siler, yenisini yazar (referans: buzzworthystudio,
@@ -63,7 +64,7 @@ export class TypeCycleDirective implements OnInit, OnDestroy {
     this.host.classList.add('typed');
 
     const azHareket =
-      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      hareketAzaltildi();
     if (azHareket || kelimeler.length < 2) return;
 
     this.host.classList.add('typed--live');

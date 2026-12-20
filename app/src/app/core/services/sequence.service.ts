@@ -1,6 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { Player } from '../models/player.model';
 import { TeamInfo, TeamSide } from '../models/team.model';
+import { hareketAzaltildi } from '../utils/motion';
 
 export type SequencePhase = 'idle' | 'prep' | 'position' | 'teamlogo' | 'walkout' | 'counter' | 'land';
 export type CeremonyTier = 'sade' | 'altin' | 'walkout';
@@ -126,7 +127,7 @@ export class SequenceService {
 
   constructor() {
     try {
-      this.reducedMotion.set(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      this.reducedMotion.set(hareketAzaltildi());
     } catch {
       // matchMedia bazı test ortamlarında yok — sorun değil, varsayılan false kalır.
     }

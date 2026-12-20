@@ -1,11 +1,32 @@
-# Evenside — arama motorları için.
+# Evenside — arama motorları ve yapay zekâ tarayıcıları için.
 # Tanıtım ve yasal sayfalar dizine alınır; giriş gerektiren uygulama ekranları alınmaz
 # (oturumsuz ziyaretçiyi zaten tanıtım sayfasına yönlendirirler).
+# Yapay zekâ arama/yanıt motorları (GEO) da açıkça davetli: aynı kurallar onlara da geçerli.
+# Ürün özeti: /llms.txt
 User-agent: *
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: YandexBot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
 Allow: /
 Disallow: /squad
 Disallow: /draw
 Disallow: /pitch
+Disallow: /rate
 Disallow: /my-card
 Disallow: /create-team
 

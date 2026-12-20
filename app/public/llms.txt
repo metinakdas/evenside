@@ -1,0 +1,78 @@
+# Evenside
+
+> Evenside is a free web app that splits players into two fair teams for 5-a-side / small-sided football (halı saha), from 4v4 to 11v11. Each player gets a FIFA-style card (rating and best position computed from 20 skills); the draw balances total rating, weakest players, goalkeepers, pace, shooting, passing, dribbling, defending, physicality and rating spread, then lays both teams out on a pitch and exports a line-up image for WhatsApp groups. No ads, no install, no credit card. Available in Turkish, English, German, French, Spanish and Arabic.
+
+## Key facts
+- Price: free (no subscription, no ads, no credit card).
+- Formats: 4v4, 5v5, 6v6, 7v7 (default), 8v8, 9v9, 10v10, 11v11; four formations per format.
+- Fairness: up to 8v8 every possible split is evaluated; among equally fair splits one is chosen at random, so redraws can differ.
+- Goalkeepers: real keepers are spread across both teams; without keepers a goal-keeping rotation is generated.
+- Learning: entered match scores adjust each player's form, and teammates can rate each other, so later draws get more accurate.
+- Teams: a captain creates a team and shares a 6-character join code; friends join with their own card, or the captain enters everyone.
+- Privacy: photo backgrounds are removed in the browser; only the cut-out card image is stored. Accounts can be deleted at any time.
+- Platform: runs in any modern browser on phone or desktop.
+
+## Pages
+- [Welcome / product overview](https://evenside.pages.dev/welcome): what Evenside does, how the draw works, FAQ.
+- [Sign up / sign in](https://evenside.pages.dev/login): start free with email.
+- [Privacy policy](https://evenside.pages.dev/privacy)
+- [Data protection notice (KVKK / GDPR)](https://evenside.pages.dev/data-protection)
+- [Cookie policy](https://evenside.pages.dev/cookies)
+- [Terms of use](https://evenside.pages.dev/terms)
+
+## How it works (3 steps, under five minutes)
+1. Create your card — A short quiz. Height, weight and skill ratings produce your position and rating.
+2. Create the team, share the code — Name the team and get a six-character code. People join with their card, or you can add everyone yourself.
+3. Run the draw, share the pitch — Pick the squad and let the draw build two balanced sides. Download the line-up image and send it to the group.
+
+## FAQ
+### Is it paid?
+No. Creating cards, building teams, running the draw and downloading the line-up image are free. We do not ask for a credit card.
+
+### How many players?
+From 4v4 to 11v11. Choosing a format sets the squad slots and the pitch formation automatically; each format has four formations.
+
+### Do my friends have to sign up too?
+They don’t. You can enter everyone yourself. If they join with the code, they keep their own cards up to date — less work for you.
+
+### Does it solve the keeper problem?
+Yes. Real keepers are split between the teams. If there is no keeper, a goal rotation is produced: who goes in and in which period is clear from the start.
+
+### Are the teams really balanced?
+The draw balances ten criteria together: total rating, how the weakest players are spread, keeper, pace, shooting, passing, dribbling, defence, physique and rating spread. Up to 8v8 it tries every possible split. When several splits are equally fair it picks randomly among them — you don’t get the same teams every time.
+
+### Does it work on a phone?
+It does. The app runs in the browser with no download; squad, draw and pitch screens are laid out for phones.
+
+### What happens to my data?
+Card and team data is tied to your account and never used for advertising or tracking. Photo backgrounds are removed in your browser; the original photo never reaches a server — only the cut-out shown on your card is saved. You can delete your account at any time.
+
+### What happens after the match?
+You save the match and enter the score. The accumulated records show whether the draw held up and who wins on which side.
+
+## Türkçe özet
+Kadroyu gir, kurayı çek. Uygulama takımları reyting, kaleci ve mevki dengesine göre böler; sahaya çıkan görseli gruba atarsın. Kim kiminle oynayacak tartışması biter.
+
+### Ücretli mi?
+Hayır. Kart çıkarmak, takım kurmak, kura çekmek ve saha görselini indirmek ücretsiz. Kredi kartı istemiyoruz.
+
+### Kaç kişiyle oynanır?
+4v4’ten 11v11’e kadar. Format seçince kadro yuvaları ve saha dizilişi kendiliğinden ona göre kurulur; her format için dört farklı diziliş var.
+
+### Arkadaşlarımın da kayıt olması gerekiyor mu?
+Gerekmiyor. İstersen herkesi sen girersin. Kodla katılırlarsa kendi kartlarını kendileri günceller — bu daha az iş demek.
+
+### Kaleci sorununu çözüyor mu?
+Evet. Gerçek kaleciler iki takıma dağıtılır. Kaleci yoksa kale sırası çıkarılır: kim kaçıncı periyotta kaleye geçecek, baştan bellidir.
+
+### Takımlar gerçekten dengeli mi oluyor?
+Kura on ölçütü birlikte dengeler: toplam reyting, en zayıf oyuncuların dağılımı, kaleci, hız, şut, pas, top sürme, defans, fizik ve reyting yayılımı. 8v8’e kadar olası bütün bölüşümleri tek tek dener. Aynı derecede adil birden çok bölüşüm varsa aralarından rastgele seçer — her seferinde aynı sonuç çıkmaz.
+
+### Telefonda çalışıyor mu?
+Çalışıyor. Uygulama tarayıcıdan açılır, indirme gerekmez; kadro, kura ve saha ekranları telefona göre kurulmuştur.
+
+### Verilerim ne oluyor?
+Kart ve takım bilgileri hesabına bağlı tutulur; reklam ya da takip amacıyla kullanılmaz. Fotoğrafın arka planı tarayıcında silinir; ham fotoğraf sunucuya gitmez, yalnızca karttaki kesilmiş hâli kaydedilir. Hesabını istediğin an silebilirsin.
+
+### Maçtan sonra ne oluyor?
+Maçı kaydedip skorunu girersin. Biriken kayıtlar kuranın sahada tutup tutmadığını ve kimin hangi tarafta kazandığını gösterir.

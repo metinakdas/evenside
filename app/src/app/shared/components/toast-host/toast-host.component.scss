@@ -40,11 +40,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .toast {
-    animation: none;
-  }
-}
 
 .toast__dot {
   width: 8px;

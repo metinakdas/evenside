@@ -1,4 +1,5 @@
 import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, inject, viewChildren } from '@angular/core';
+import { hareketAzaltildi } from '../../../core/utils/motion';
 
 /** Havuzdaki soru işaretlerinin görünümü: dolu, kontur ya da balon; açı ve ölçü tohumlu. */
 const HAVUZ = [
@@ -75,7 +76,7 @@ export class SoruIziComponent implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     if (typeof window === 'undefined') return;
     const kapali =
-      window.matchMedia?.('(hover: none)').matches || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      window.matchMedia?.('(hover: none)').matches || hareketAzaltildi();
     if (kapali) return;
     this.zone.runOutsideAngular(() => window.addEventListener('pointermove', this.hareket, { passive: true }));
     this.bagli = true;

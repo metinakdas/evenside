@@ -8,7 +8,7 @@
   [class.dil__dugme--acik]="acik()"
   [attr.aria-haspopup]="'listbox'"
   [attr.aria-expanded]="acik()"
-  [attr.aria-label]="t('dil.baslik')"
+  [attr.aria-label]="seciliDil().short + ' · ' + t('dil.baslik')"
   (click)="acik() ? kapat() : ac()"
   (keydown)="tus($event)"
 >

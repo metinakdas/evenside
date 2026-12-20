@@ -128,12 +128,6 @@ $surface: #0e0e10;
 }
 
 
-@media (prefers-reduced-motion: reduce) {
-  .yildizlar__kat i {
-    animation: none;
-    opacity: 0.62;
-  }
-}
 
 .ball {
   position: absolute;
@@ -689,11 +683,6 @@ $surface: #0e0e10;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__card {
-    transition: none;
-  }
-}
 
 /* Kaydırmaya bağlı hareket ayrı dosyada: bu dosya zaten uzun ve ikisi farklı işler. */
 @import 'landing-scroll';
@@ -1172,11 +1161,6 @@ $surface: #0e0e10;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .chat__typing span {
-    animation: none;
-  }
-}
 
 /* ------------------------------------------------- DERT KARTLARI: TAM KART ZEMİN (15 Eylül 2026) */
 /*
@@ -1374,11 +1358,6 @@ $surface: #0e0e10;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .proof__free::before {
-    animation: none;
-  }
-}
 
 /* ------------------------------------------------- ÜCRETSİZ: ADİSYON FİŞİ (15 Eylül 2026) */
 /*
@@ -1577,14 +1556,6 @@ $surface: #0e0e10;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pay,
-  .receipt__paper,
-  .receipt__stamp {
-    transition: none;
-    animation: none !important;
-  }
-}
 
 /* ------------------------------------------------- GİRİŞ EKRANA SIĞAR (15 Eylül 2026) */
 /*
@@ -1739,10 +1710,6 @@ $surface: #0e0e10;
   .pain { margin-top: 70px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pains::before { position: static; display: block; margin-bottom: 16px; white-space: normal; }
-  .pain { transform: none; filter: none; margin-top: 0; }
-}
 
 /* Bedel cümlesi artık başlığın altında, destenin ÜSTÜNDE (kullanıcı isteği). */
 .problem .section-lead { margin-bottom: clamp(18px, 2vw, 26px); }
@@ -1767,7 +1734,7 @@ $surface: #0e0e10;
 /*
  * Kullanıcı: "daha büyük olsun, arka plana video koyabilirsin". Kartlar büyüdü; zemine
  * stadyum fotoğrafı + koyu perde kondu ve çok yavaş (40sn) yakınlaşıyor — hareket VAR ama
- * 14 MB'lık video indirmeden. `prefers-reduced-motion` altında yakınlaşma kapalı.
+ * 14 MB'lık video indirmeden.
  */
 .how {
   position: relative;
@@ -1802,9 +1769,6 @@ $surface: #0e0e10;
 
 /* Kartlar büyüdü: yazı ölçüleri de birlikte. */
 
-@media (prefers-reduced-motion: reduce) {
-  .how::before { animation: none; }
-}
 
 /*
  * TUZAK (ölçümle yakalandı): yukarıdaki büyütme bloğunda yeniden yazılan `nth-child`
@@ -1998,17 +1962,6 @@ $surface: #0e0e10;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .yuzen-cta,
-  .yuzen-cta--acik {
-    transition: opacity 0.2s ease, visibility 0.2s;
-    transform: translate(-50%, 0);
-  }
-
-  .yuzen-cta__dugme {
-    transition: none;
-  }
-}
 
 /* ------------------------------------------------- BAŞLIK KONTRASTI + CİHAZ ÇERÇEVESİ (17 Eylül 2026) */
 /*
@@ -2125,19 +2078,6 @@ $surface: #0e0e10;
 
 /* Bedel cümlesi: kenarı kalınlaşır, zemini hafif doyar. */
 
-@media (prefers-reduced-motion: reduce) {
-  .problem__head .section-title,
-  .problem .section-lead {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-
-  .problem__head .section-title::after,
-  .photo--hazirlik {
-    transition: none;
-  }
-}
 
 /* ------------------------------------------------- SSS: AÇIK ZEMİN + HAREKET (17 Eylül 2026) */
 /*
@@ -2246,19 +2186,6 @@ $surface: #0e0e10;
 }
 
 
-@media (prefers-reduced-motion: reduce) {
-  .faq__item,
-  .faq__a {
-    opacity: 1;
-    transform: none;
-    animation: none;
-    transition: none;
-  }
-
-  .faq__icon {
-    transition: none;
-  }
-}
 
 /* ===================================================================== */
 /* SOSYAL KANIT BÖLÜMÜ — AÇIK BANT (20 Eylül 2026)                        */
@@ -2349,12 +2276,6 @@ $surface: #0e0e10;
   text-shadow: 0 0 18px rgba(0, 245, 122, 0.45);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .brand--sabit:hover,
-  .brand--sabit:focus-visible {
-    transform: none;
-  }
-}
 
 .ray {
   position: fixed;
@@ -2584,21 +2505,6 @@ $surface: #0e0e10;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ray__dugme,
-  .ray__etiket {
-    transition: none;
-  }
-
-  .ray__dugme:hover,
-  .ray__dugme:focus-visible {
-    transform: none;
-  }
-
-  .ray:hover .ray__dugme:not(:hover) {
-    transform: none;
-  }
-}
 
 /*
  * RAY AÇIK BANTLARIN ÜSTÜNDE. Krem bantlarda (sosyal kanıt, dert destesi, SSS) beyaz
@@ -2689,14 +2595,13 @@ $surface: #0e0e10;
  * SON hâlinde durur — yarım kalmaz.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
     .proof__free {
       animation: kanit-soldan linear both;
       animation-timeline: view();
       animation-range: entry 8% cover 34%;
     }
 
-  }
+  
 }
 
 
@@ -2841,12 +2746,11 @@ $surface: #0e0e10;
   stroke-linejoin: round;
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .basa-don--acik:hover svg {
     transform: translateY(-2px);
     transition: transform 0.18s ease;
   }
-}
+
 
 @media (max-width: 960px) {
   .basa-don {
@@ -2854,13 +2758,6 @@ $surface: #0e0e10;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .basa-don,
-  .basa-don--acik {
-    transform: none;
-    transition: none;
-  }
-}
 
 /* ------------------------------------------------------------- VAAT ŞERİDİ */
 /*
@@ -2962,11 +2859,6 @@ $surface: #0e0e10;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .serit__iz {
-    animation: none;
-  }
-}
 
 /* -------------------------------------------- ÜCRETSİZ BÖLÜMÜ = TEK EKRAN */
 /*
@@ -3041,7 +2933,7 @@ $surface: #0e0e10;
 
 /* --- Kaydırmaya bağlı giriş: yazıcı, damga, para, fosforlu kalem --- */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .proof .receipt {
       view-timeline: --fis block;
     }
@@ -3168,13 +3060,12 @@ $surface: #0e0e10;
   transform: translateY(-3px) rotate(-22deg) scale(1.12);
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .pain:hover .pain__ozet::after,
   .pain:focus-within .pain__ozet::after {
     transform: translateX(120%);
     transition: transform 0.9s ease;
   }
-}
+
 
 /* Sağdan sola: kesim ve kart yönü aynalanır. */
 :host-context([dir='rtl']) .pains .pain__ozet {
@@ -3270,11 +3161,10 @@ $surface: #0e0e10;
   user-select: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .problem__saat {
     animation: saat-nabiz 2.4s ease-in-out infinite;
   }
-}
+
 
 
 @media (max-width: 860px) {
@@ -3351,7 +3241,7 @@ $surface: #0e0e10;
     linear-gradient(90deg, rgba(6, 6, 8, 0.45) 0%, rgba(6, 6, 8, 0.2) 38%, transparent 70%);
 }
 
-@media (hover: none), (prefers-reduced-motion: reduce) {
+@media (hover: none) {
   .problem__sahne .photo--fener {
     display: none;
   }
@@ -3512,17 +3402,16 @@ $surface: #0e0e10;
   filter: drop-shadow(0 0 6px rgba(255, 60, 60, 0.95));
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .bedel:hover .bedel__flas,
   .bedel:focus-visible .bedel__flas {
     animation: bedel-flas 0.7s ease-out 0.8s both;
   }
-}
+
 
 
 /* Kaydırınca soldan gelir (masaüstü). */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .bedel {
       animation: bedel-gir linear both;
       animation-timeline: view();
@@ -3540,13 +3429,6 @@ $surface: #0e0e10;
 
 /* Sağdan sola: harf aralığı Arapça harflerin bağlanmasını bozar. */
 
-@media (prefers-reduced-motion: reduce) {
-  .bedel__kart,
-  .bedel__hakem,
-  .hakem__kol {
-    transition: none;
-  }
-}
 
 /* --- SAAT YAZISI: iskelet ölçüyü tutar, yazı katmanı değişir --- */
 .saat__iskelet {
@@ -3598,11 +3480,6 @@ $surface: #0e0e10;
   background: #00f57a;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .problem__saat:hover .saat__metin::after {
-    display: none;
-  }
-}
 
 /* --- YANAN YAZI: üzerine gelince cümle soldan sağa tutuşur (kullanıcı: "alev olur") --- */
 /*
@@ -3630,13 +3507,12 @@ $surface: #0e0e10;
     0 -19px 30px rgba(255, 30, 0, 0.4);
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .bedel:hover .bedel__kelime,
   .bedel:focus-visible .bedel__kelime {
     animation: kelime-yan 0.9s ease-in-out infinite alternate;
     animation-delay: calc(var(--k, 0) * 45ms);
   }
-}
+
 
 /* Ateş harflerin ÜSTÜNE doğru yükselir; harfin hemen çevresi ince kalır ki yazı net okunsun
    (ilk sürümde 4-6px'lik beyaz/sarı iç ışıma harf kenarlarını bulanıklaştırıyordu). */
@@ -3664,13 +3540,12 @@ $surface: #0e0e10;
   opacity: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .bedel:hover .bedel__kor,
   .bedel:focus-visible .bedel__kor {
     animation: kor-uc 1.6s ease-out infinite;
     animation-delay: var(--g);
   }
-}
+
 
 
 /* ===================================================================== */
@@ -3756,7 +3631,6 @@ $surface: #0e0e10;
   text-shadow: 0 0 28px rgba(0, 245, 122, 0.35);
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .how__saat-ibre {
     animation: hiz-ibre 5s linear infinite;
   }
@@ -3764,7 +3638,7 @@ $surface: #0e0e10;
   .how__saat-yay {
     animation: hiz-yay 5s linear infinite;
   }
-}
+
 
 @keyframes hiz-ibre {
   to {
@@ -3944,7 +3818,6 @@ $surface: #0e0e10;
   opacity: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
 
   .faq__isaret {
     animation: sss-suzul 6s ease-in-out infinite alternate;
@@ -3958,7 +3831,7 @@ $surface: #0e0e10;
     animation: sss-balon 7s ease-in infinite;
     animation-delay: calc(var(--b) * 1.75s);
   }
-}
+
 
 
 
@@ -4027,7 +3900,7 @@ $surface: #0e0e10;
  * `:has()` ile (önceki kardeş), sonrakileri `+` ile seçiyoruz. Yalnızca geniş ekranda ve hareket
  * serbestken; telefonun alt şeridinde yay yok.
  */
-@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 961px) {
   .ray__dugme {
     transition:
       width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -4152,7 +4025,6 @@ $surface: #0e0e10;
  * Hareketi azaltılmışta ve zaman çizelgesi olmayan tarayıcıda içerik SON hâlinde durur.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
     /* --- Tanıdık dertler --- */
     .problem__head .section-title {
       animation: gec-sagdan-egik linear both;
@@ -4228,7 +4100,7 @@ $surface: #0e0e10;
         cover 0% cover 100%,
         entry 0% cover 50%;
     }
-  }
+  
 }
 
 
@@ -4252,7 +4124,7 @@ $surface: #0e0e10;
  * `translate`/`rotate` özellikleri, ikisi çakışmıyor (çıkışın başlangıcı = kimlik).
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .proof {
       view-timeline: --kanit block;
     }
@@ -4292,7 +4164,7 @@ $surface: #0e0e10;
  * `exit 0–100%` tam olarak ekran geçişi). Yalnız ileri dolgu: durakta hiçbir şey ezilmez.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .how {
       view-timeline: --adim block;
     }
@@ -4673,7 +4545,7 @@ $surface: #0e0e10;
  * Ayrı `scale`/`filter`/`opacity`, yalnız ileri dolgu.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .pains {
       animation: crt-kapan linear forwards;
       animation-timeline: view();
@@ -4719,7 +4591,7 @@ $surface: #0e0e10;
  * korunuyor; spot maskesi fotoğrafın dikey eritme maskesiyle KESİŞİR.
  */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .problem__sahne {
       animation: sahne-yaklas linear both;
       animation-timeline: view();
@@ -4871,7 +4743,6 @@ $surface: #0e0e10;
    - Destede geri çekilen kartın karartması `filter: brightness()` değil, siyah perdenin
      OPAKLIĞI (brightness(1 − 0,35a) ≡ %35a siyah perde). Filtre her karede değişince kartın içindeki
      bulanık fotoğraf dahil her şey yeniden çiziliyordu. */
-@media (prefers-reduced-motion: no-preference) {
   .photo {
     top: -28px;
     bottom: -28px;
@@ -4889,7 +4760,7 @@ $surface: #0e0e10;
       }
     }
   }
-}
+
 
 .pains .pain {
   filter: none;

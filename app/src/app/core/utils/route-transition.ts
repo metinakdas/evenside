@@ -1,4 +1,5 @@
 import { ActivatedRouteSnapshot, ViewTransitionInfo } from '@angular/router';
+import { hareketAzaltildi } from './motion';
 
 /**
  * SAYFA GEÇİŞLERİ (11 Ekim 2026, yayın öncesi: "sayfa geçişlerini güzel kurgula").
@@ -53,7 +54,7 @@ export function onViewTransitionCreated(info: ViewTransitionInfo): void {
   const kok = document.documentElement;
   const onceki = yol(info.from);
   const sonraki = yol(info.to);
-  const azalt = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const azalt = hareketAzaltildi();
   if (azalt || onceki === sonraki) {
     info.transition.skipTransition();
     return;

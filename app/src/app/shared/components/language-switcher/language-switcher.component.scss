@@ -148,13 +148,3 @@
   height: 15px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dil__panel {
-    animation: none;
-  }
-
-  .dil__dugme,
-  .dil__ok svg {
-    transition: none;
-  }
-}

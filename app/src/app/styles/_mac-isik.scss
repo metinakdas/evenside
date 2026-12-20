@@ -70,7 +70,6 @@
     pointer-events: none;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
     &::before {
       animation: mac-kenar 4.5s linear infinite;
     }
@@ -91,7 +90,7 @@
     &:focus-visible::after {
       animation: mac-suz 0.85s cubic-bezier(0.45, 0, 0.2, 1) both;
     }
-  }
+  
 
   &:disabled::before,
   &:disabled::after {

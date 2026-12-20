@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnInit, inject, input } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * RAKAM SAYARAK GELİR.
@@ -34,7 +35,7 @@ export class CountUpDirective implements OnInit {
     const yaz = (deger: number) => (this.host.textContent = String(deger));
 
     const azHareket =
-      typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      hareketAzaltildi();
     if (azHareket || typeof IntersectionObserver === 'undefined') {
       yaz(hedef);
       return;

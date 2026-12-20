@@ -843,35 +843,6 @@ $display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
  * Hareketi azaltılmış modda hiçbir şey kaybolmaz, yalnızca HAREKET durur: kutular yerinde
  * belirir, hover geri bildirimi kenarlık ve gölgeyle verilir.
  */
-@media (prefers-reduced-motion: reduce) {
-  .grid .tile {
-    animation: none;
-  }
-
-  .tile,
-  .tile__go,
-  .tile::before,
-  .tile--hero__glow,
-  .cta,
-  .cta__arrow {
-    transition: none;
-  }
-
-  .tile:hover:not(:disabled),
-  .tile:focus-visible:not(:disabled),
-  .tile:active:not(:disabled) {
-    transform: none;
-  }
-
-  .tile--hero:hover .tile__sheen,
-  .tile--hero:focus-visible .tile__sheen {
-    animation: none;
-  }
-
-  .tile--hero:hover .tile--hero__glow {
-    transform: none;
-  }
-}
 
 
 /*
@@ -1035,11 +1006,6 @@ $display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .skeleton {
-    animation: none;
-  }
-}
 
 /*
  * "KARTIM" KUTUSU — ortası artık boş değil.
@@ -1185,17 +1151,6 @@ $ghost-shield: polygon(0 7%, 7% 0, 93% 0, 100% 7%, 100% 80%, 50% 100%, 0 80%);
   transform: translateY(-4px) scale(1.04);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ghost-frame,
-  .card-slot app-player-card {
-    transition: none;
-  }
-
-  .tile--card:hover .ghost-frame,
-  .tile--card:hover app-player-card {
-    transform: none;
-  }
-}
 
 /*
   Şampiyonlar Ligi topu: sağ yarının boşluğunu dolduran zemin grafiği. Kutuların ARKASINDA
@@ -1714,11 +1669,6 @@ $ghost-shield: polygon(0 7%, 7% 0, 93% 0, 100% 7%, 100% 80%, 50% 100%, 0 80%);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .welcome {
-    animation: none;
-  }
-}
 
 @media (max-width: 1024px) {
   .welcome {
@@ -2184,17 +2134,6 @@ $ghost-shield: polygon(0 7%, 7% 0, 93% 0, 100% 7%, 100% 80%, 50% 100%, 0 80%);
   transform: scale(1.02);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tile--card .card-slot,
-  .pitch-lines {
-    transition: none;
-  }
-
-  .tile--card:hover .card-slot,
-  .tile--card:focus-visible .card-slot {
-    transform: none;
-  }
-}
 
 /* ===================== KARTIM KUTUSU: DİZİLİŞ =====================
  * Sahanın üstünde 7 yuva (1-3-2-1). Yuvalar yüzdeyle konumlanıyor: saha esnese de diziliş
@@ -2305,17 +2244,6 @@ $ghost-shield: polygon(0 7%, 7% 0, 93% 0, 100% 7%, 100% 80%, 50% 100%, 0 80%);
   box-shadow: 0 0 0 1px rgba(0, 245, 122, 0.4);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lineup,
-  .spot {
-    transition: none;
-  }
-
-  .tile--card:hover .spot,
-  .tile--card:focus-visible .spot {
-    transform: translate(-50%, -50%);
-  }
-}
 
 /*
  * ARTI: boş yuvanın ne olduğunu tek işaretle söylüyor — "buraya kart gelecek". Kart varsa
@@ -2993,21 +2921,6 @@ $ghost-shield: polygon(0 7%, 7% 0, 93% 0, 100% 7%, 100% 80%, 50% 100%, 0 80%);
  * Hareketi azaltılmış modda: yolculuk da nefes de kapalı. Koşucu YOK OLMUYOR — nerede
  * olduğun bilgisi animasyonun süsü değil, kartın asıl içeriği.
  */
-@media (prefers-reduced-motion: reduce) {
-  .runner,
-  .runner__ball,
-  .welcome__steps::after {
-    transition: none;
-  }
-
-  .runner__body {
-    animation: none;
-  }
-
-  .runner--moving .runner__body {
-    animation: none;
-  }
-}
 
 @media (max-width: 640px) {
   /* Telefonda şerit daralır ama kaybolmaz: 22px yeterli, figür 20px'e iner. */

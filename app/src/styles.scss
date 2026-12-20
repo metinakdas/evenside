@@ -257,13 +257,6 @@ html[dir='rtl'][data-gecis='geri']::view-transition-new(root) {
   animation-name: gecis-sagdan-gir;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root),
-  ::view-transition-group(genel-ust) {
-    animation: none !important;
-  }
-}
 
 /* ------------------------------------------------------------------ LOGO = ANA MENÜ
  * 11 Ekim 2026 (kullanıcı isteği): her ekranın logosu ana menüye götüren bir bağlantı.

@@ -235,7 +235,6 @@ $display: 'Barlow Condensed', 'Saira Condensed', system-ui, sans-serif;
 }
 
 /* Kenar ışığı: sürekli tur, kartlar farklı fazda; hover'da hızlanır. */
-@media (prefers-reduced-motion: no-preference) {
   .kart::before {
     animation: kenar-don 7s linear infinite;
   }
@@ -252,7 +251,7 @@ $display: 'Barlow Condensed', 'Saira Condensed', system-ui, sans-serif;
   .kart:focus-visible::before {
     animation-duration: 2.2s;
   }
-}
+
 
 @keyframes kenar-don {
   to {
@@ -369,7 +368,6 @@ $display: 'Barlow Condensed', 'Saira Condensed', system-ui, sans-serif;
 }
 
 /* --- Sürekli hareket (yalnızca hareket serbestken) --- */
-@media (prefers-reduced-motion: no-preference) {
   .denge__kol {
     animation: kol-sal 3.4s ease-in-out infinite alternate;
   }
@@ -386,7 +384,7 @@ $display: 'Barlow Condensed', 'Saira Condensed', system-ui, sans-serif;
   .top {
     animation: top-pas 7s ease-in-out infinite;
   }
-}
+
 
 @keyframes kol-sal {
   from { rotate: -8deg; }
@@ -416,7 +414,7 @@ $display: 'Barlow Condensed', 'Saira Condensed', system-ui, sans-serif;
 
 /* --- Kaydırınca sırayla sağdan gelir (kart ekrana TAMAMEN girince biter) --- */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+  @media (min-width: 861px) {
     .kart {
       animation: kart-gir linear both;
       animation-timeline: view();
@@ -436,17 +434,6 @@ $display: 'Barlow Condensed', 'Saira Condensed', system-ui, sans-serif;
 }
 
 /* Dokunmatikte hover yok: söz hiç görünmez, bilgi hep görünür (odakla yine açılır). */
-@media (prefers-reduced-motion: reduce) {
-  .kart,
-  .kart__isik,
-  .kart__hayalet,
-  .kart__bilgi,
-  .kart__motto span,
-  .saat__halka,
-  .saat__ibre {
-    transition: none;
-  }
-}
 
 /* --- Mac tarzı ışık süzmesi: yüzeyin üzerinden çapraz parıltı geçer --- */
 .kart__suzme {
@@ -478,7 +465,6 @@ $display: 'Barlow Condensed', 'Saira Condensed', system-ui, sans-serif;
   transform: translateX(-160%) skewX(-12deg);
 }
 
-@media (prefers-reduced-motion: no-preference) {
   .kart__suzme::before {
     animation: suzme 6.5s cubic-bezier(0.45, 0, 0.2, 1) infinite;
   }
@@ -496,7 +482,7 @@ $display: 'Barlow Condensed', 'Saira Condensed', system-ui, sans-serif;
   .kart:focus-visible .kart__suzme::before {
     animation: suzme-hizli 0.9s cubic-bezier(0.45, 0, 0.2, 1) both;
   }
-}
+
 
 /* Döngünün çoğu beklemede geçer: parıltı 6,5 sn'nin ilk ~1,3 sn'sinde akar. */
 @keyframes suzme {

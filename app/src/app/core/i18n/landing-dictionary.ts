@@ -98,7 +98,7 @@ const tr: Sozluk = {
   'adim.baslikA': 'Üç adım,',
   'adim.baslikB': 'beş dakikadan kısa',
   'adim1.baslik': 'Kartını çıkar',
-  'adim1.metin': 'On kısa soru. Boy, kilo ve yetenek puanlarından mevkin ve reytingin hesaplanır.',
+  'adim1.metin': 'Kısa bir anket. Boy, kilo ve yetenek puanlarından mevkin ve reytingin hesaplanır.',
   'adim1.sure': '~1 dk',
   'adim2.baslik': 'Takımını kur, kodu paylaş',
   'adim2.metin':
@@ -301,7 +301,7 @@ const en: Sozluk = {
   'adim.baslikA': 'Three steps,',
   'adim.baslikB': 'under five minutes',
   'adim1.baslik': 'Create your card',
-  'adim1.metin': 'Ten short questions. Height, weight and skill ratings produce your position and rating.',
+  'adim1.metin': 'A short quiz. Height, weight and skill ratings produce your position and rating.',
   'adim1.sure': '~1 min',
   'adim2.baslik': 'Create the team, share the code',
   'adim2.metin':
@@ -503,7 +503,7 @@ const de: Sozluk = {
   'adim.baslikA': 'Drei Schritte,',
   'adim.baslikB': 'unter fünf Minuten',
   'adim1.baslik': 'Karte erstellen',
-  'adim1.metin': 'Zehn kurze Fragen. Aus Größe, Gewicht und Fähigkeiten entstehen Position und Rating.',
+  'adim1.metin': 'Ein kurzes Quiz. Aus Größe, Gewicht und Fähigkeiten entstehen Position und Rating.',
   'adim1.sure': '~1 Min.',
   'adim2.baslik': 'Team gründen, Code teilen',
   'adim2.metin':
@@ -705,7 +705,7 @@ const fr: Sozluk = {
   'adim.baslikA': 'Trois étapes,',
   'adim.baslikB': 'moins de cinq minutes',
   'adim1.baslik': 'Créez votre carte',
-  'adim1.metin': 'Dix questions courtes. Taille, poids et notes donnent votre poste et votre niveau.',
+  'adim1.metin': 'Un court questionnaire. Taille, poids et notes donnent votre poste et votre niveau.',
   'adim1.sure': '~1 min',
   'adim2.baslik': 'Créez l’équipe, partagez le code',
   'adim2.metin':
@@ -907,7 +907,7 @@ const es: Sozluk = {
   'adim.baslikA': 'Tres pasos,',
   'adim.baslikB': 'menos de cinco minutos',
   'adim1.baslik': 'Crea tu carta',
-  'adim1.metin': 'Diez preguntas cortas. Altura, peso y habilidades dan tu posición y tu valoración.',
+  'adim1.metin': 'Un cuestionario corto. Altura, peso y habilidades dan tu posición y tu valoración.',
   'adim1.sure': '~1 min',
   'adim2.baslik': 'Crea el equipo, comparte el código',
   'adim2.metin':
@@ -1109,7 +1109,7 @@ const ar: Sozluk = {
   'adim.baslikA': 'ثلاث خطوات',
   'adim.baslikB': 'في أقل من خمس دقائق',
   'adim1.baslik': 'أنشئ بطاقتك',
-  'adim1.metin': 'عشرة أسئلة قصيرة: الطول والوزن ودرجات المهارة تُخرج مركزك وتقييمك.',
+  'adim1.metin': 'استبيان قصير: الطول والوزن ودرجات المهارة تُخرج مركزك وتقييمك.',
   'adim1.sure': '~دقيقة',
   'adim2.baslik': 'أنشئ الفريق وشارك الرمز',
   'adim2.metin':

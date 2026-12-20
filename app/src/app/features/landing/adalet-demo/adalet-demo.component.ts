@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, NgZone, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { I18nService, ondalik } from '../../../core/services/i18n.service';
+import { hareketAzaltildi } from '../../../core/utils/motion';
 
 type Poz = 'KAL' | 'DEF' | 'OS' | 'FOR';
 
@@ -119,7 +120,7 @@ export class AdaletDemoComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.silgiyiKur();
-    const azHareket = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const azHareket = hareketAzaltildi();
     if (azHareket || typeof IntersectionObserver === 'undefined') {
       this.host.classList.add('calis', 'hazir');
       return;

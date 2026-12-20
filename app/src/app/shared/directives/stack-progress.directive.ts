@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnDestroy, OnInit, inject, input } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * Yığın kartların ilerlemesi. Uzun bir izin (host) içinde yapışık bir sahne var; izde ne kadar
@@ -26,7 +27,7 @@ export class StackProgressDirective implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (typeof window === 'undefined') return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (hareketAzaltildi()) return;
     this.zone.runOutsideAngular(() => {
       window.addEventListener('scroll', this.onScroll, { passive: true });
       window.addEventListener('resize', this.onScroll, { passive: true });

@@ -47,7 +47,12 @@
   // 2) Boş ekran yerine mesaj.
   function bosMu() {
     var kok = document.querySelector('app-root');
-    return !kok || kok.childElementCount === 0;
+    if (!kok) return true;
+    // Gömülü SEO metni (.statik, data-statik) Angular açılınca silinir; uygulama sayılmaz.
+    for (var i = 0; i < kok.children.length; i++) {
+      if (!kok.children[i].hasAttribute('data-statik')) return false;
+    }
+    return true;
   }
 
   function mesajGoster() {

@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnDestroy, OnInit, inject, input } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * İMLECİN YERİNİ CSS'E YAZAR — `--mx` / `--my` (host'a göre piksel).
@@ -44,7 +45,7 @@ export class PointerGlowDirective implements OnInit, OnDestroy {
   };
 
   constructor() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (hareketAzaltildi()) return;
     this.zone.runOutsideAngular(() => {
       window.addEventListener('pointermove', this.hareket, { passive: true });
     });

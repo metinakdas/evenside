@@ -1,7 +1,7 @@
 <ol class="steps">
   @for (adim of adimlar(); track adim.no) {
     <li class="step" appReveal>
-      <span class="step__foto" aria-hidden="true" [style.background-image]="'url(' + adim.foto + ')'"></span>
+      <span class="step__foto" aria-hidden="true" [style.--foto]="'url(' + adim.foto + ')'"></span>
       <span class="step__no" aria-hidden="true">{{ adim.no }}</span>
       <div class="step__govde">
         <div class="step__alan">

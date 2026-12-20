@@ -7,6 +7,7 @@ import {
   OnDestroy,
   inject,
 } from '@angular/core';
+import { hareketAzaltildi } from '../../../core/utils/motion';
 
 /**
  * İMLECİ TAKİP EDEN NOKTA (kullanıcı isteği: "fare ikonunun arkasından böyle bir nokta
@@ -78,7 +79,7 @@ export class CursorDotComponent implements AfterViewInit, OnDestroy {
   };
 
   ngAfterViewInit(): void {
-    const azalt = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const azalt = hareketAzaltildi();
     const imlecVar = window.matchMedia?.('(hover: hover)').matches ?? false;
     if (azalt || !imlecVar) return;
     this.zone.runOutsideAngular(() => {

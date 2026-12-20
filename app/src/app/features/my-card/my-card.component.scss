@@ -337,17 +337,6 @@ $display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .dot,
-  .option,
-  .btn {
-    transition: none;
-  }
-
-  .btn:hover:not(:disabled) {
-    transform: none;
-  }
-}
 
 /* 44px dokunma hedefi (test raporu 9). */
 .back {

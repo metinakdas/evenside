@@ -1,4 +1,5 @@
 import { Directive, ElementRef, NgZone, OnDestroy, OnInit, effect, inject, input } from '@angular/core';
+import { hareketAzaltildi } from '../../core/utils/motion';
 
 /**
  * ÜZERİNE GELİNCE METİN DEĞİŞTİREN YAZI — ilk sayfadaki yazma efektinin dili: mevcut metin harf
@@ -73,7 +74,7 @@ export class HoverTypeDirective implements OnInit, OnDestroy {
     const metin = this.appHoverType()[hedef];
     const el = this.yuzey();
 
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    if (hareketAzaltildi()) {
       this.host.classList.toggle('yazi--b', hedef === 1);
       el.textContent = metin;
       return;

@@ -138,18 +138,6 @@
  * Hareketi azaltılmış modda: sektirme, gölge nabzı ve kaçış kapalı (bileşen zaten dinleyici
  * bağlamıyor). Karakter sahada DURUR — hareketi azaltmak içeriği silmek değildir.
  */
-@media (prefers-reduced-motion: reduce) {
-  .juggler,
-  .juggler__ball {
-    transition: none;
-  }
-
-  .juggler__ball,
-  .juggler__kick,
-  .juggler__shadow {
-    animation: none;
-  }
-}
 
 @media (max-width: 640px) {
   /* Telefonda imleç yok; figür yine durur ama daha küçük yer kaplar. */

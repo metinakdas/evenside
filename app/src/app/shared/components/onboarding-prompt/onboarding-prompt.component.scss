@@ -183,17 +183,3 @@ $display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .prompt {
-    animation: none;
-  }
-
-  .choice {
-    transition: none;
-  }
-
-  .choice:hover,
-  .choice:focus-visible {
-    transform: none;
-  }
-}

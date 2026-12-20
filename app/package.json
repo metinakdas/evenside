@@ -8,7 +8,8 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "sizinti-tara": "node ../tools/sizinti-tara.js",
-    "yayinla": "ng build && node ../tools/sizinti-tara.js && npx --yes wrangler@4 pages deploy dist/app/browser --project-name evenside --branch main --commit-dirty=true"
+    "seo-uret": "node ../tools/seo-uret.js",
+    "yayinla": "node ../tools/seo-uret.js && ng build && node ../tools/sizinti-tara.js && npx --yes wrangler@4 pages deploy dist/app/browser --project-name evenside --branch main --commit-dirty=true"
   },
   "private": true,
   "dependencies": {

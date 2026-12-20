@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { I18nService } from '../../../core/services/i18n.service';
 import { CountUpDirective } from '../../../shared/directives/count-up.directive';
+import { hareketAzaltildi } from '../../../core/utils/motion';
 
 /** Sayacın başladığı süre: "kartından sahaya 5 dakika". */
 const BASLANGIC_SN = 5 * 60;
@@ -103,7 +104,7 @@ export class ProofStatsComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     if (typeof window === 'undefined') return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (hareketAzaltildi()) return;
     if (window.matchMedia?.('(hover: hover)').matches) {
       const el = this.host.nativeElement;
       this.zone.runOutsideAngular(() => {

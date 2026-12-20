@@ -18,7 +18,7 @@
 .foto {
   position: absolute;
   inset: 0;
-  background: url('/foto-saha-kusbakisi.webp') center / cover no-repeat;
+  background: center / cover no-repeat;
   /* Biraz karartılır ve doygunluğu kırılır: kartlar ve başlık öne çıksın, çim yeşili
      vurgu yeşiliyle yarışmasın. */
   filter: brightness(0.7) saturate(0.85);
@@ -36,13 +36,12 @@
 
 /* Kaydırırken çok hafif yakınlaşma: ekrana gelirken saha "otururken" kameranın inişi gibi. */
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
     .foto {
       animation: foto-in linear both;
       animation-timeline: --proof-zemin;
       animation-range: entry 0% cover 50%;
     }
-  }
+  
 }
 
 @keyframes foto-in {
@@ -52,4 +51,9 @@
   to {
     transform: scale(1);
   }
+}
+
+/* Fotoğraf bölüm yaklaşınca bağlanır (bkz. landing-scroll.scss → "BÖLÜM FOTOĞRAFLARI YAKLAŞINCA İNER"). */
+:host-context(.ekran-yakin) .foto {
+  background-image: url('/foto-saha-kusbakisi.webp');
 }

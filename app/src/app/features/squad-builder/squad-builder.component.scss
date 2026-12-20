@@ -896,17 +896,6 @@
   font-weight: 700;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .slot--empty:not(:disabled),
-  .slot--empty:not(:disabled) .slot__plus {
-    transition: none;
-  }
-
-  .slot--empty:not(:disabled):hover,
-  .slot--empty:not(:disabled):hover .slot__plus {
-    transform: none;
-  }
-}
 
 /* Kullanıcılar sekmesi: eşlenmeyi bekleyen kart rozeti (kehribar = dikkat, eylem değil). */
 .tabs__btn--users {
